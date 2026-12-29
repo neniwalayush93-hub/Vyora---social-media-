@@ -1,0 +1,6 @@
+{
+  "name": "Vyora",
+  "description": "Connect. Create. Share. A dark-neon social app with Discover feed, Stories, Search, Reels, Direct Messages, Notifications, and Creator Profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

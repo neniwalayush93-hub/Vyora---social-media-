@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public social creator profile (zero PII stored).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "displayName": { "type": "string", "description": "Display name shown on profile and feed." },
+        "handle": { "type": "string", "description": "Public @handle without spaces." },
+        "bio": { "type": "string", "description": "Short creator biography." },
+        "location": { "type": "string", "description": "Optional city/country location." },
+        "avatarKey": { "type": "string", "description": "Bundled drawable key for avatar." },
+        "avatarData": { "type": "string", "description": "Optional base64 JPEG thumbnail for custom avatar." },
+        "passions": { "type": "array", "description": "Selected interest tags (max 20)." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Profile visibility marker." },
+        "followersCount": { "type": "integer", "description": "Follower count." },
+        "followingCount": { "type": "integer", "description": "Following count." },
+        "likesCount": { "type": "integer", "description": "Total likes received." },
+        "postsCount": { "type": "integer", "description": "Total posts published." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "handle", "visibility", "followersCount", "followingCount", "likesCount", "postsCount", "createdAt", "updatedAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "Reference to a post bookmarked by a user.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "LikedPost": {
+      "title": "LikedPost",
+      "description": "Reference to a post liked by a user.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "FollowingRef": {
+      "title": "FollowingRef",
+      "description": "Reference to a creator followed by a user.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetHandle": { "type": "string" },
+        "targetAvatarKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "targetName", "targetHandle", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Activity notification item for a user.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "fromUserId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromAvatarKey": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "mention", "story"] },
+        "message": { "type": "string" },
+        "postId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "fromUserId", "fromName", "type", "message", "read", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Public social feed post, video, or reel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarKey": { "type": "string" },
+        "caption": { "type": "string" },
+        "location": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["photo", "video", "reel"] },
+        "mediaKey": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "tags": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorHandle", "caption", "mediaType", "visibility", "likesCount", "commentsCount", "viewsCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a social post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarKey": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "authorName", "authorHandle", "text", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Public story slide shared by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarKey": { "type": "string" },
+        "mediaKey": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "caption": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorHandle", "visibility", "likesCount", "viewsCount", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct message thread metadata.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "peerId": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerHandle": { "type": "string" },
+        "peerAvatarKey": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "peerId", "peerName", "peerHandle", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Single direct message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "participantUids", "senderId", "senderName", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public creator profiles." },
+    "/users/{userId}/saved/{postId}": { "schema": { "$ref": "#/entities/SavedPost" }, "description": "Private saved posts per user." },
+    "/users/{userId}/liked/{postId}": { "schema": { "$ref": "#/entities/LikedPost" }, "description": "Private liked posts per user." },
+    "/users/{userId}/following/{targetUserId}": { "schema": { "$ref": "#/entities/FollowingRef" }, "description": "Private followed creators list per user." },
+    "/users/{userId}/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Activity notifications per user." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "Public social posts, photos, videos, and reels." },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Comments under a post." },
+    "/stories/{storyId}": { "schema": { "$ref": "#/entities/Story" }, "description": "Public stories." },
+    "/conversations/{convId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Direct message conversations." },
+    "/conversations/{convId}/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Direct messages." }
+  }
+}
